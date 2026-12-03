@@ -1,27 +1,39 @@
-using System.ComponentModel;
-using System.Threading;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class PauseMenu : MonoBehaviour
 {
     public GameObject container;
-   void Update()
+    private bool isPaused = false;
+
+    void Update()
     {
-        if(Input.GetKeyDown(KeyCode.Escape))
+        if (Input.GetKeyDown(KeyCode.P) ||
+            Input.GetKeyDown(KeyCode.Escape))
         {
-            container.SetActive(true);
-            Time.timeScale = 0;
+            if (isPaused)
+            {
+                ResumeButton();
+            }
+            else
+            {
+                container.SetActive(true);
+                Time.timeScale = 0f;
+                isPaused = true;
+            }
         }
     }
 
     public void ResumeButton()
     {
         container.SetActive(false);
-        Time.timeScale = 1;
+        Time.timeScale = 1f;
+        isPaused = false;
     }
 
     public void MainMenuButton()
     {
-        UnityEngine.SceneManagement.SceneManager.LoadScene("");
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("MainMenu");
     }
 }
